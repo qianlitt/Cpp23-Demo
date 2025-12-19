@@ -1,0 +1,36 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "shell",
+      "label": "C++ std module precompile",
+      "command": "clang++",
+      "args": [
+        "-std=c++23",
+        "-stdlib=libc++",
+        "-Wno-reserved-identifier",
+        "-Wno-reserved-module-identifier",
+        "--precompile",
+        "-o",
+        "std.pcm",
+        "/usr/share/libc++/v1/std.cppm"
+      ]
+    },
+    {
+      "type": "shell",
+      "label": "C++ compile",
+      "dependsOn": [
+        "C++ std module precompile"
+      ],
+      "command": "clang++",
+      "args": [
+        "-g",
+        "-std=c++23",
+        "-stdlib=libc++",
+        "-fmodule-file=std=std.pcm",
+        "${workspaceFolder}/*.pcm",
+        "${workspaceFolder}/*.cpp"
+      ]
+    }
+  ]
+}
